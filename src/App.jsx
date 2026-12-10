@@ -94,6 +94,7 @@ function BookList({ books, onRemove, onToggle }) {
 
 function App() {
   const [books, setBooks] = useState(startingBooks);
+  console.log("MY APP STATE:", books);
 const [filter, setFilter] = useState("all");
 
 const visibleBooks = filter === "all"
