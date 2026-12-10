@@ -1,6 +1,15 @@
 import { useState } from "react";
 import startingBooks from "../data/books.json";
 import "./styles.css";
+function FilterBar({ onFilterChange }) {
+  return (
+    <div>
+      <button onClick={() => onFilterChange("all")}>All</button>
+      <button onClick={() => onFilterChange("read")}>Read</button>
+      <button onClick={() => onFilterChange("unread")}>Unread</button>
+    </div>
+  );
+}
 function BookForm({ onAdd }) {
   const [title, setTitle] = useState("");
   const [author, setAuthor] = useState("");
@@ -85,7 +94,11 @@ function BookList({ books, onRemove, onToggle }) {
 
 function App() {
   const [books, setBooks] = useState(startingBooks);
+const [filter, setFilter] = useState("all");
 
+const visibleBooks = filter === "all"
+  ? books
+  : books.filter(b => b.status === filter);
   function removeBook(id) {
     setBooks(old => old.filter(b => b.id !== id));
   }
@@ -102,10 +115,14 @@ function App() {
 
   return (
     <div>
-      <h1>My Reading List</h1>
-      <BookForm onAdd={addBook} />
-<BookList books={books} onRemove={removeBook} onToggle={toggleBook} />
-    </div>
+    <h1>My Reading List</h1>
+    <BookForm onAdd={addBook} />
+    <FilterBar onFilterChange={setFilter} />
+    {visibleBooks.length === 0
+      ? <p>No books match this filter. Try All.</p>
+      : <BookList books={visibleBooks} onRemove={removeBook} onToggle={toggleBook} />
+    }
+  </div>
   );
 }
 
