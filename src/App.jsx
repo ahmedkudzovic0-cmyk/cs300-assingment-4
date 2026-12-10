@@ -91,7 +91,9 @@ function BookList({ books, onRemove, onToggle }) {
     </div>
   );
 }
-
+function EmptyState() {
+  return <p>No books match this filter. Try All.</p>;
+}
 function App() {
   const [books, setBooks] = useState(startingBooks);
   console.log("MY APP STATE:", books);
@@ -120,7 +122,7 @@ const visibleBooks = filter === "all"
     <BookForm onAdd={addBook} />
     <FilterBar onFilterChange={setFilter} />
     {visibleBooks.length === 0
-      ? <p>No books match this filter. Try All.</p>
+      ? <EmptyState />
       : <BookList books={visibleBooks} onRemove={removeBook} onToggle={toggleBook} />
     }
   </div>
