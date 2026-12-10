@@ -1,10 +1,32 @@
+import { useState } from "react";
+import startingBooks from "../data/books.json";
 import "./styles.css";
-
-export default function App() {
+function BookCard({ book }) {
   return (
-    <main>
-      <h1>Your application starts here</h1>
-      {/* Build your own components, state, routes where required, and interactions. */}
-    </main>
+    <div>
+      <h3>{book.title}</h3>
+      <p>{book.author}</p>
+    </div>
   );
 }
+function BookList({ books }) {
+  return (
+    <div>
+      {books.map(book => (
+        <BookCard key={book.id} book={book} />
+      ))}
+    </div>
+  );
+}
+function App() {
+  const [books, setBooks] = useState(startingBooks);
+
+  return (
+    <div>
+    <h1>My Reading List</h1>
+    <BookList books={books} />
+  </div>
+  );
+}
+
+export default App;
