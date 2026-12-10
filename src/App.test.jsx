@@ -1,15 +1,18 @@
 import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { expect, test } from "vitest";
 import App from "./App.jsx";
 
-// Two sample tests so `npm test` passes from the starter.
-// They do not count toward your required tests. Replace them with tests of your own behavior.
-test("shows the starter heading", () => {
+test("shows an error when title is empty", async () => {
   render(<App />);
-  expect(screen.getByText("Your application starts here")).toBeInTheDocument();
+  await userEvent.click(screen.getByRole("button", { name: "Add book" }));
+  expect(screen.getByText("Enter a title.")).toBeInTheDocument();
 });
 
-test("renders a main landmark", () => {
+test("adds a book when the form is valid", async () => {
   render(<App />);
-  expect(screen.getByRole("main")).toBeInTheDocument();
+  await userEvent.type(screen.getByLabelText("Title"), "Dune");
+  await userEvent.type(screen.getByLabelText("Author"), "Frank Herbert");
+  await userEvent.click(screen.getByRole("button", { name: "Add book" }));
+  expect(screen.getByText("Dune")).toBeInTheDocument();
 });
